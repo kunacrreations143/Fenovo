@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FENOVO</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+/* LANGUAGE POPUP */
+
+#languagePopup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.popupBox{
+background:#111;
+padding:40px;
+border-radius:20px;
+width:350px;
+text-align:center;
+border:1px solid #333;
+}
+
+.popupBox h1{
+color:cyan;
+margin-bottom:20px;
+}
+
+.popupBox select,
+.popupBox button{
+width:100%;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+font-size:17px;
+}
+
+.popupBox select{
+background:black;
+color:white;
+border:1px solid #333;
+}
+
+.popupBox button{
+background:cyan;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:#111;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:1px solid #222;
+}
+
+.logoContainer{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logoImage{
+width:70px;
+height:70px;
+object-fit:contain;
+background:white;
+border-radius:15px;
+padding:5px;
+}
+
+.logoText{
+font-size:42px;
+font-weight:bold;
+color:cyan;
+}
+
+nav{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:cyan;
+}
+
+/* HERO */
+
+.hero{
+padding:80px 20px 40px;
+text-align:center;
+}
+
+.hero h1{
+font-size:80px;
+color:cyan;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:22px;
+color:#aaa;
+}
+
+/* TITLES */
+
+.sectionTitle{
+text-align:center;
+font-size:55px;
+color:cyan;
+margin-top:50px;
+margin-bottom:20px;
+}
+
+/* GRID */
+
+.container,
+.websiteGrid,
+.tipsGrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+padding:40px;
+}
+
+/* CARDS */
+
+.card,
+.websiteCard,
+.tip{
+background:#111;
+padding:25px;
+border-radius:20px;
+border:1px solid #222;
+transition:0.3s;
+}
+
+.card:hover,
+.websiteCard:hover,
+.tip:hover{
+transform:translateY(-5px);
+box-shadow:0 0 20px rgba(0,255,255,0.15);
+}
+
+.card h2,
+.websiteCard h3,
+.tip h3{
+color:cyan;
+margin-bottom:15px;
+}
+
+.card input,
+.card select{
+width:100%;
+padding:15px;
+margin-top:12px;
+background:black;
+border:1px solid #333;
+border-radius:12px;
+color:white;
+font-size:16px;
+}
+
+.card button{
+width:100%;
+padding:15px;
+margin-top:15px;
+background:cyan;
+border:none;
+border-radius:12px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.result{
+margin-top:20px;
+line-height:1.8;
+font-size:18px;
+color:#90ff90;
+}
+
+canvas{
+margin-top:20px;
+background:black;
+border-radius:10px;
+padding:10px;
+}
+
+.websiteCard a{
+color:white;
+text-decoration:none;
+}
+
+footer{
+background:#111;
+padding:35px;
+text-align:center;
+color:#888;
+margin-top:40px;
+border-top:1px solid #222;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LANGUAGE POPUP -->
+
+<div id="languagePopup">
+
+<div class="popupBox">
+
+<h1>Select Language</h1>
+
+<select id="languageSelect">
+
+<option>English</option>
+<option>Telugu</option>
+<option>Hindi</option>
+<option>Tamil</option>
+<option>Kannada</option>
+<option>Malayalam</option>
+
+</select>
+
+<button onclick="startWebsite()">
+Enter Fenovo
+</button>
+
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logoContainer">
+
+<img src="Screenshot (30).png" class="logoImage">
+
+<div class="logoText">
+Fenovo
+</div>
+
+</div>
+
+<nav>
+
+<a href="#calculators">Calculators</a>
+<a href="#goods">Goods</a>
+<a href="#budgetPlanner">Budget</a>
+<a href="#market">Market</a>
+<a href="#tips">Tips</a>
+<a href="#websites">Websites</a>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+Fenovo
+</h1>
+
+<p>
+Smart Finance Platform
+</p>
+
+</section>
+
+<!-- CALCULATORS -->
+
+<h1 class="sectionTitle">
+Finance Calculators
+</h1>
+
+<section id="calculators" class="container">
+
+<!-- NORMAL CALCULATOR -->
+
+<div class="card">
+
+<h2>Normal Calculator</h2>
+
+<input id="calc1" type="number" placeholder="First Number">
+
+<select id="operation">
+
+<option value="+">+</option>
+<option value="-">-</option>
+<option value="*">×</option>
+<option value="/">÷</option>
+
+</select>
+
+<input id="calc2" type="number" placeholder="Second Number">
+
+<button onclick="calculateNormal()">
+Calculate
+</button>
+
+<p id="normalResult" class="result"></p>
+
+</div>
+
+<!-- EMI -->
+
+<div class="card">
+
+<h2>EMI Calculator</h2>
+
+<input id="loan" type="number" placeholder="Loan Amount">
+
+<input id="rate" type="number" placeholder="Interest Rate">
+
+<input id="months" type="number" placeholder="Months">
+
+<button onclick="calculateEMI()">
+Calculate EMI
+</button>
+
+<canvas id="emiChart"></canvas>
+
+<p id="emiResult" class="result"></p>
+
+</div>
+
+<!-- SIP -->
+
+<div class="card">
+
+<h2>SIP Calculator</h2>
+
+<input id="sipAmount" type="number" placeholder="Monthly Investment">
+
+<input id="sipYears" type="number" placeholder="Years">
+
+<input id="sipReturn" type="number" placeholder="Expected Return %">
+
+<button onclick="calculateSIP()">
+Calculate SIP
+</button>
+
+<canvas id="sipChart"></canvas>
+
+<p id="sipResult" class="result"></p>
+
+</div>
+
+<!-- SAVINGS -->
+
+<div class="card">
+
+<h2>Savings Planner</h2>
+
+<input id="saveIncome" type="number" placeholder="Monthly Income">
+
+<input id="saveGoal" type="number" placeholder="Savings Goal">
+
+<input id="saveYears" type="number" placeholder="Years">
+
+<button onclick="calculateSavings()">
+Plan Savings
+</button>
+
+<canvas id="savingsChart"></canvas>
+
+<p id="savingsResult" class="result"></p>
+
+</div>
+
+</section>
+
+<!-- GOODS -->
+
+<h1 class="sectionTitle">
+Goods Tracker
+</h1>
+
+<section id="goods" class="container">
+
+<div class="card">
+
+<h2>Goods Rates</h2>
+
+<select id="goodsCountry">
+
+<option>India</option>
+<option>USA</option>
+<option>UK</option>
+<option>Canada</option>
+<option>Australia</option>
+
+</select>
+
+<select id="goodsItem">
+
+<option>Rice</option>
+<option>Milk</option>
+<option>Petrol</option>
+<option>Gold</option>
+<option>Silver</option>
+<option>Wheat</option>
+<option>Eggs</option>
+<option>Chicken</option>
+<option>Sugar</option>
+<option>Coffee</option>
+<option>Tea</option>
+<option>Tomato</option>
+<option>Potato</option>
+<option>Onion</option>
+<option>Apple</option>
+<option>Banana</option>
+<option>Diesel</option>
+<option>Cooking Oil</option>
+<option>LPG Gas</option>
+<option>Electricity</option>
+
+</select>
+
+<button onclick="showGoodsPrice()">
+Show Latest Price
+</button>
+
+<p id="goodsResult" class="result"></p>
+
+</div>
+
+</section>
+
+<!-- BUDGET PLANNER -->
+
+<h1 class="sectionTitle">
+Monthly Budget Planner
+</h1>
+
+<section class="container">
+
+<div class="card" id="budgetPlanner">
+
+<h2>Budget Planner</h2>
+
+<input id="salary" type="number" placeholder="Monthly Salary">
+
+<input id="rent" type="number" placeholder="Rent Expense">
+
+<input id="food" type="number" placeholder="Food Expense">
+
+<input id="travel" type="number" placeholder="Travel Expense">
+
+<input id="bills" type="number" placeholder="Bills Expense">
+
+<input id="other" type="number" placeholder="Other Expense">
+
+<button onclick="organizeBudget()">
+Create Budget Plan
+</button>
+
+<button onclick="extraBudgetHelp()">
+Need Extra Help
+</button>
+
+<canvas id="budgetChart"></canvas>
+
+<p id="budgetResult" class="result"></p>
+
+</div>
+
+</section>
+
+<!-- MARKET -->
+
+<h1 class="sectionTitle">
+World Market
+</h1>
+
+<section id="market" class="container">
+
+<div class="card">
+
+<h2>Market Rates</h2>
+
+<div class="result">
+
+NASDAQ : +1.28%<br><br>
+NIFTY 50 : +0.82%<br><br>
+SENSEX : +0.75%<br><br>
+DOW JONES : +0.56%<br><br>
+BITCOIN : $68,200<br><br>
+GOLD : $2,320/Oz<br><br>
+SILVER : $29/Oz
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TIPS -->
+
+<section id="tips">
+
+<h1 class="sectionTitle">
+Finance Tips
+</h1>
+
+<div class="tipsGrid">
+
+<div class="tip">
+<h3>Daily Tip</h3>
+<p id="dailyTipText"></p>
+</div>
+
+<div class="tip">
+<h3>Emergency Fund</h3>
+<p>Keep emergency savings ready.</p>
+</div>
+
+<div class="tip">
+<h3>Invest Early</h3>
+<p>Long-term investments build wealth.</p>
+</div>
+
+<div class="tip">
+<h3>Track Expenses</h3>
+<p>Track all monthly expenses.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- WEBSITES -->
+
+<section id="websites">
+
+<h1 class="sectionTitle">
+Important Websites
+</h1>
+
+<div class="websiteGrid">
+
+<div class="websiteCard">
+<h3><a href="https://www.investopedia.com" target="_blank">Investopedia</a></h3>
+<p>Learn finance and investing.</p>
+</div>
+
+<div class="websiteCard">
+<h3><a href="https://finance.yahoo.com" target="_blank">Yahoo Finance</a></h3>
+<p>Stock market updates.</p>
+</div>
+
+<div class="websiteCard">
+<h3><a href="https://www.moneycontrol.com" target="_blank">MoneyControl</a></h3>
+<p>Indian finance news.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Fenovo
+<br><br>
+By :- KunaCreations
+
+</footer>
+
+<script>
+
+/* START */
+
+function startWebsite(){
+document.getElementById("languagePopup").style.display="none";
+}
+
+/* NORMAL CALCULATOR */
+
+function calculateNormal(){
+
+let num1=parseFloat(document.getElementById("calc1").value)||0;
+
+let num2=parseFloat(document.getElementById("calc2").value)||0;
+
+let op=document.getElementById("operation").value;
+
+let result=0;
+
+if(op=="+"){result=num1+num2;}
+if(op=="-"){result=num1-num2;}
+if(op=="*"){result=num1*num2;}
+if(op=="/"){result=num2!==0?num1/num2:"Invalid";}
+
+document.getElementById("normalResult").innerHTML=
+"Result = "+result;
+
+}
+
+/* EMI */
+
+let emiChartInstance;
+
+function calculateEMI(){
+
+let loan=parseFloat(document.getElementById("loan").value)||0;
+
+let rate=parseFloat(document.getElementById("rate").value)/12/100||0;
+
+let months=parseFloat(document.getElementById("months").value)||0;
+
+let emi=
+(loan*rate*Math.pow(1+rate,months))/
+(Math.pow(1+rate,months)-1);
+
+let total=emi*months;
+
+let interest=total-loan;
+
+document.getElementById("emiResult").innerHTML=
+"Monthly EMI = ₹"+emi.toFixed(2);
+
+if(emiChartInstance){
+emiChartInstance.destroy();
+}
+
+emiChartInstance=new Chart(
+document.getElementById("emiChart"),
+{
+type:"pie",
+data:{
+labels:["Loan","Interest"],
+datasets:[{
+data:[loan,interest],
+backgroundColor:["#00ffff","#ff9800"]
+}]
+}
+});
+
+}
+
+/* SIP */
+
+let sipChartInstance;
+
+function calculateSIP(){
+
+let amount=parseFloat(document.getElementById("sipAmount").value)||0;
+
+let years=parseFloat(document.getElementById("sipYears").value)||0;
+
+let rate=parseFloat(document.getElementById("sipReturn").value)/100/12||0;
+
+let months=years*12;
+
+let maturity=
+amount*((Math.pow(1+rate,months)-1)/rate)*(1+rate);
+
+let invested=amount*months;
+
+let returns=maturity-invested;
+
+document.getElementById("sipResult").innerHTML=
+"Estimated Returns : ₹"+maturity.toFixed(2);
+
+if(sipChartInstance){
+sipChartInstance.destroy();
+}
+
+sipChartInstance=new Chart(
+document.getElementById("sipChart"),
+{
+type:"pie",
+data:{
+labels:["Invested","Returns"],
+datasets:[{
+data:[invested,returns],
+backgroundColor:["#00ffff","#4caf50"]
+}]
+}
+});
+
+}
+
+/* SAVINGS */
+
+let savingsChartInstance;
+
+function calculateSavings(){
+
+let income=parseFloat(document.getElementById("saveIncome").value)||0;
+
+let goal=parseFloat(document.getElementById("saveGoal").value)||0;
+
+let years=parseFloat(document.getElementById("saveYears").value)||0;
+
+let monthlySave=goal/(years*12);
+
+document.getElementById("savingsResult").innerHTML=
+"You should save ₹"+monthlySave.toFixed(2)+" every month.";
+
+if(savingsChartInstance){
+savingsChartInstance.destroy();
+}
+
+savingsChartInstance=new Chart(
+document.getElementById("savingsChart"),
+{
+type:"pie",
+data:{
+labels:["Savings Goal","Income"],
+datasets:[{
+data:[goal,income*12],
+backgroundColor:["#00ffff","#ff5252"]
+}]
+}
+});
+
+}
+
+/* GOODS */
+
+function showGoodsPrice(){
+
+let country=document.getElementById("goodsCountry").value;
+
+let item=document.getElementById("goodsItem").value;
+
+let today=new Date().toLocaleDateString();
+
+let prices={
+
+India:{
+Rice:"₹65/kg",
+Milk:"₹58/litre",
+Petrol:"₹105/litre",
+Gold:"₹7350/gram",
+Silver:"₹95/gram",
+Wheat:"₹42/kg",
+Eggs:"₹7 each",
+Chicken:"₹260/kg",
+Sugar:"₹48/kg",
+Coffee:"₹520/kg",
+Tea:"₹620/kg",
+Tomato:"₹40/kg",
+Potato:"₹35/kg",
+Onion:"₹45/kg",
+Apple:"₹180/kg",
+Banana:"₹60/dozen",
+Diesel:"₹96/litre",
+CookingOil:"₹160/litre",
+LPGGas:"₹1100/cylinder",
+Electricity:"₹8/unit"
+},
+
+USA:{
+Rice:"$3/kg",
+Milk:"$1.5/litre",
+Petrol:"$1.2/litre",
+Gold:"$78/gram",
+Silver:"$1/gram",
+Wheat:"$2/kg",
+Eggs:"$0.3 each",
+Chicken:"$9/kg",
+Sugar:"$2/kg",
+Coffee:"$12/kg",
+Tea:"$8/kg",
+Tomato:"$4/kg",
+Potato:"$3/kg",
+Onion:"$3/kg",
+Apple:"$5/kg",
+Banana:"$2/dozen",
+Diesel:"$1.1/litre",
+CookingOil:"$5/litre",
+Electricity:"$0.18/unit"
+}
+
+};
+
+let cleanItem=item.replace(/\s/g,'');
+
+let price="Price Not Available";
+
+if(prices[country] && prices[country][cleanItem]){
+price=prices[country][cleanItem];
+}
+
+document.getElementById("goodsResult").innerHTML=
+
+"Country : "+country+
+
+"<br><br>Item : "+item+
+
+"<br><br>Latest Price : "+price+
+
+"<br><br>Updated On : "+today;
+
+}
+
+/* BUDGET */
+
+let budgetChartInstance;
+
+function organizeBudget(){
+
+let salary=parseFloat(document.getElementById("salary").value)||0;
+
+let rent=parseFloat(document.getElementById("rent").value)||0;
+
+let food=parseFloat(document.getElementById("food").value)||0;
+
+let travel=parseFloat(document.getElementById("travel").value)||0;
+
+let bills=parseFloat(document.getElementById("bills").value)||0;
+
+let other=parseFloat(document.getElementById("other").value)||0;
+
+let totalExpenses=
+rent+food+travel+bills+other;
+
+let savings=
+salary-totalExpenses;
+
+document.getElementById("budgetResult").innerHTML=
+
+"Total Expenses : ₹"+totalExpenses+
+
+"<br><br>Estimated Savings : ₹"+savings+
+
+"<br><br>Recommended Investments : ₹"+(salary*0.20).toFixed(0);
+
+if(budgetChartInstance){
+budgetChartInstance.destroy();
+}
+
+budgetChartInstance=new Chart(
+document.getElementById("budgetChart"),
+{
+type:"pie",
+data:{
+labels:[
+"Rent",
+"Food",
+"Travel",
+"Bills",
+"Other",
+"Savings"
+],
+datasets:[{
+data:[
+rent,
+food,
+travel,
+bills,
+other,
+savings
+],
+backgroundColor:[
+"#00ffff",
+"#4caf50",
+"#ff9800",
+"#9c27b0",
+"#f44336",
+"#2196f3"
+]
+}]
+}
+});
+
+}
+
+/* EXTRA HELP */
+
+function extraBudgetHelp(){
+
+let salary=parseFloat(document.getElementById("salary").value)||0;
+
+document.getElementById("budgetResult").innerHTML=
+
+"Recommended Savings : ₹"+(salary*0.20).toFixed(0)+
+
+"<br><br>Emergency Fund : ₹"+(salary*0.10).toFixed(0)+
+
+"<br><br>Invest Monthly In SIPs"+
+
+"<br><br>Reduce unnecessary expenses.";
+
+}
+
+/* DAILY TIPS */
+
+let tips=[
+"Save 20% of your income.",
+"Track monthly expenses.",
+"Invest early for better growth.",
+"Keep emergency savings ready.",
+"Avoid unnecessary loans.",
+"Pay bills on time."
+];
+
+let today=new Date().getDate();
+
+document.getElementById("dailyTipText").innerHTML=
+tips[today % tips.length];
+
+</script>
+
+</body>
+</html>
